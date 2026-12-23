@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" translate="no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animal Hop!</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:linear-gradient(#88dcfa,#eafff5 60%);color:#163d5a;font:900 3vmin "Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;touch-action:manipulation}
+main{position:relative;height:100vh;height:100dvh;overflow:hidden}
+header,nav,footer,button,#score{display:flex;align-items:center;justify-content:center}
+header{height:13%;padding:0 3vw;justify-content:space-between}
+b{font-size:4.2vmin;letter-spacing:-.05em;transform:rotate(-4deg);text-shadow:0 .32vmin white;-webkit-text-stroke:.08vmin}
+em{color:#d84628;font-style:normal}
+button,#score{font:inherit;color:inherit;background:#fffef6;border:0;border-radius:4vmin;box-shadow:0 .55vmin #4494ad55}
+button{cursor:pointer;min-width:44px;min-height:44px}
+button:active{transform:translateY(.6vmin)}
+button:focus-visible{outline:5px solid #62288c}
+nav button{width:7.6vmin;height:7.6vmin;border-radius:50%;margin-left:1.4vmin}
+nav svg{width:65%;height:65%;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#score{position:absolute;left:50%;transform:translateX(-50%);padding:1vmin 2vmin;white-space:nowrap}
+#score svg{width:4vmin;height:4vmin;margin:0 .24vmin}
+#score span{margin-left:1.5vmin;font-size:2.65vmin}
+h1{position:relative;font-size:min(6.6vh,8vw);text-align:center;margin:1vh 0;letter-spacing:-.04em;text-shadow:0 .35vmin #ffffff9e}
+#land{position:absolute;bottom:0;width:100%;height:76%;pointer-events:none}
+#runner{position:absolute;bottom:26%;left:50%;width:60vmin;margin-left:-30vmin;height:49%;pointer-events:none}
+#pet{width:100%;height:100%;overflow:visible}
+#head,.tail,.leg,.eyes{transform-box:fill-box;transform-origin:50% 95%}
+#head{animation:breathe 3s ease-in-out infinite}
+.tail{animation:wag 1.8s ease-in-out infinite}
+.eyes{transform-origin:center;animation:blink 4s infinite}
+.leg{transform-origin:50% 10%}
+.go{animation:race 2.45s both}
+.go #pet{animation:hop .36s infinite}
+.go .leg{animation:stride .18s ease-in-out alternate infinite}
+.go .back{animation-direction:alternate-reverse}
+.go #head{animation:breathe .36s infinite}
+@keyframes blink{47%,53%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+@keyframes wag{50%{transform:rotate(-12deg)}}
+@keyframes breathe{50%{transform:rotate(3deg) translateY(-4px)}}
+@keyframes stride{from{transform:rotate(-40deg)}to{transform:rotate(40deg)}}
+@keyframes race{0%,100%{transform:translateX(0)}12%{transform:translateX(-4vw)}49%{transform:translateX(90vw)}49.1%{visibility:hidden}50%{visibility:hidden;transform:translateX(-90vw)}51%{visibility:visible;transform:translateX(-90vw)}92%{transform:translateX(2vw)}}
+@keyframes hop{50%{transform:translateY(-13%) rotate(5deg)}}
+@keyframes shake{25%,75%{transform:translateX(-1vw)}50%{transform:translateX(1vw)}}
+footer{position:absolute;bottom:6%;width:100%;height:16%}
+footer button{width:26%;height:100%;margin:0 1.25%;font-size:min(7.5vh,6vw);letter-spacing:-.035em;box-shadow:0 1vmin #d6bd8b,0 1.7vmin #35502a33;border:.55vmin solid white;background:#fff9e9}
+footer .no{background:#ffdfcd;animation:shake .34s;box-shadow:0 1vmin #e39070}
+footer .yes{background:#226449;color:white;box-shadow:0 1vmin #134935}
+footer button:only-child{width:46%;font-size:min(6vh,7vw)}
+i{position:absolute;top:-5%;width:1.5vmin;height:2.7vmin;border-radius:30%;animation:fall 1.9s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translate(8vw,110vh) rotate(680deg)}}
+@media(max-aspect-ratio:1/1){#score{top:12%;font-size:4vw}h1{margin-top:7vh}#runner{width:90vw;margin-left:-45vw;bottom:25%;height:45%}footer{height:13%;bottom:9%}footer button{width:30%;font-size:7vw}b{font-size:6vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}i{display:none}}
+</style>
+<main>
+<header><b>Animal <em>Hop!</em></b><div id="score"></div><nav>
+<button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M3 10H8L15 4V24L8 18H3Z" fill="currentColor"/><path id="waves" d="M19 10Q23 14 19 18M22 6Q30 14 22 22"/></svg></button>
+<button id="full" aria-label="Full screen"><svg viewBox="0 0 28 28"><path d="M4 10V4H10M18 4H24V10M24 18V24H18M10 24H4V18"/></svg></button>
+</nav></header>
+<svg id="land" viewBox="0 0 1440 600" preserveAspectRatio="none" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+<g id="cloud" fill="white"><path d="M0 50Q-5 15 37 21C48 -23 115 -15 120 22Q158 10 167 49Q163 62 81 60T0 50"/></g>
+<g id="tree"><path fill="#359779" d="M-78 0C-128 -66 -53 -251 0 -251S122 -64 78 0Q0 68 -78 0"/><path d="M-73 -99Q-53 -212 0 -227" fill="none" stroke="#56b58a" stroke-width="16" stroke-linecap="round"/><path stroke="#805643" stroke-width="15" d="M0 92V-104M0 -43l-32 -28M0 -8l40 -40" stroke-linecap="round"/></g>
+<g id="bush" fill="#58b450"><circle r="49"/><circle cx="64" cy="-19" r="63"/><circle cx="138" r="50"/></g>
+<g id="flower"><path stroke="#488e43" stroke-width="6" d="M0 0V37l12 -13"/><path stroke="currentColor" stroke-width="19" stroke-linecap="round" d="M0 -11V11M-11 0H11"/><circle r="7" fill="#ffb628"/></g>
+</defs>
+<g opacity=".87"><use xlink:href="#cloud" transform="translate(181 58)"/><use xlink:href="#cloud" transform="translate(999 111) scale(.7)"/><use xlink:href="#cloud" transform="translate(1305 16)"/></g>
+<circle fill="#ffeb88" cx="1184" cy="68" r="52" stroke="#ffffff55" stroke-width="16"/>
+<path fill="#84cfa4" d="M0 245Q273 54 663 298Q1133 30 1440 234V510H0"/>
+<path fill="#b9df69" d="M0 199Q391 347 798 285T1440 178V600H0"/>
+<use xlink:href="#tree" transform="translate(65 246) scale(1.05)"/><use xlink:href="#tree" transform="translate(209 252) scale(.59)"/><use xlink:href="#tree" transform="translate(1369 256) scale(.9)"/>
+<use xlink:href="#bush" x="5" y="316"/><use xlink:href="#bush" x="1230" y="299"/>
+<path fill="#99d951" d="M0 310Q360 268 740 321T1440 292V600H0"/>
+<path fill="#7ac74b" d="M0 342Q728 438 1440 315V600H0"/>
+<path fill="#ffe1a0" d="M0 354Q719 309 1440 353V418Q724 380 0 431"/>
+<path fill="#f3c985" d="M0 414Q700 365 1440 405V421Q740 384 0 433"/>
+<g id="garden"></g>
+<ellipse cx="720" cy="365" rx="155" ry="15" fill="#be854d55" id="shadow"/>
+</svg>
+<h1 aria-live="polite">What animal is it?</h1>
+<div id="runner"><svg id="pet" viewBox="0 0 360 320" preserveAspectRatio="xMidYMax meet"></svg></div>
+<footer></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),pet=$('#pet'),runner=$('#runner'),title=$('h1'),answers=$('footer');
+let garden='';
+for(let j=0;j<68;j++){
+ const x=(j*337)%1440,y=j<26?312+j%4*6:443+j%8*22;
+ if(y<400&&Math.abs(x-720)<270)continue;
+ garden+=j%3===0?'<use xlink:href="#flower" color="'+['white','#ff9378','#ffe563'][j%5%3]+'" transform="translate('+x+' '+y+') scale('+(j%4+3)/6+')"/>':'<path d="M'+x+' '+y+'l-10 -12 12 6 6 -17 2 17 13 -7 -10 14" fill="#539f42" opacity=".55"/>';
+}
+$('#garden').innerHTML=garden;
+const colors={fox:'#fa762b',rabbit:'#fffaf3',cat:'#8692af',dog:'#e99f49',panda:'#fffdf7',pig:'#ff9da7',bear:'#b66939',mouse:'#abb6ce'};
+const ink='#36232b',cream='#fff6df',pink='#ff9290';
+const oval=(x,y,w,h,c,t=0)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+c+'" transform="rotate('+t+' '+x+' '+y+')"/>';
+const path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>';
+const line=(d,w,c)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const pair=f=>f()+'<g transform="translate(400 0) scale(-1 1)">'+f()+'</g>';
+function draw(a){
+ const c=colors[a], panda=a==='panda',fox=a==='fox',cat=a==='cat',dog=a==='dog',pig=a==='pig',mouse=a==='mouse',rabbit=a==='rabbit';
+ const dark=panda?ink:dog?'#884125':fox?'#703323':pig?'#cf566b':c;
+ let ear=oval(131,105,mouse?55:37,mouse?55:37,dark)+oval(131,105,mouse?38:22,mouse?38:22,panda?'#594048':pink);
+ if(fox||cat||pig)ear=path('M109 146Q74 12 111 40L181 101Z',dark)+path('M106 137L96 67Q97 44 120 62L176 110Z',c)+path('M118 119L109 72L154 106Z',pig?'#e76a84':'#ffb3a5');
+ if(dog)ear=oval(104,131,37,77,dark,23);
+ if(rabbit)ear=oval(153,81,28,79,c,-14)+oval(153,75,14,55,'#ffb2b4',-14);
+ let tail=oval(84,251,31,32,c);
+ if(fox)tail=path('M148 272Q37 323 22 161Q53 186 88 187Q139 187 148 272',c)+path('M22 161Q53 186 88 187L68 201L80 208L55 219L64 232L46 243Q27 215 22 161',cream);
+ if(cat||dog||mouse||pig)tail=line(pig?'M125 264Q44 271 66 223C84 196 109 255 52 228L39 212':'M124 262Q28 287 38 183Q45 141 63 167',mouse||pig?10:29,mouse?'#ea8a91':c);
+ const leg=(x,k)=>'<g class="leg '+k+'">'+oval(x,282,19,32,dark)+oval(x+3,301,22,14,dark)+'</g>';
+ pet.innerHTML='<g class="tail">'+tail+'</g>'+leg(128,'back')+leg(220,'')+oval(169,240,83,57,panda?ink:c)+oval(187,257,50,37,pig?'#ffbfbb':cream)+leg(104,'')+leg(192,'back')+
+ '<g id="head">'+pair(()=>ear)+oval(200,158,105,88,c)+
+ (fox?pair(()=>path('M95 147Q136 147 200 197V246Q113 246 88 176L104 180Z',cream)):pig?'':oval(200,201,57,38,cream))+
+ (cat?pair(()=>path('M165 75L177 111L182 71M194 70L200 114L206 70','#596886')):'')+
+ (panda?pair(()=>oval(153,159,30,39,ink,35)):dog?oval(155,146,42,49,dark,24):'')+
+ pair(()=>oval(129,185,16,8,pink))+
+ '<g class="eyes">'+pair(()=>oval(156,155,15,20,ink)+oval(152,148,5,6,'white')+oval(162,161,2,2,'white'))+'</g>'+
+ (pig?oval(200,189,37,23,'#ee6683')+pair(()=>oval(187,188,5,9,ink))+line('M188 219Q200 230 212 219',5,ink):
+ path('M180 199Q200 209 220 199Q215 236 200 231Q182 229 180 199',ink)+oval(200,220,10,6,'#ff747a')+pair(()=>line('M200 188Q194 209 177 198',5,ink))+oval(200,183,15,10,mouse||rabbit||cat?'#ee7584':ink))+
+ (cat||mouse?pair(()=>line('M123 190L78 182M125 201L81 210',4,ink)):'')+'</g>';
+}
+const names=Object.keys(colors);
+function shuffle(arr){
+ for(let j=arr.length-1;j>0;j--){
+ let k=Math.floor(Math.random()*(j+1));[arr[j],arr[k]]=[arr[k],arr[j]];
+ }return arr;
+}
+let deck=['fox',...shuffle(names.slice(1))],n=0,busy=false,audio,on=true;
+function score(){
+ $('#score').innerHTML=names.map((_,j)=>'<svg viewBox="0 0 32 32"><path stroke-linejoin="round" stroke-width="3" stroke="'+(j<n?'#e69a10':'#c3dbe0')+'" fill="'+(j<n?'#ffce32':'#e1eff0')+'" d="M16 3L20 11L29 12L22 19L24 28L16 24L8 28L10 19L3 12L12 11Z"/></svg>').join('')+'<span>'+n+' / 8</span>';
+}
+function play(word){
+ if(!on)return;
+ try{
+ audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+ audio.resume();
+ (word?[523,659,784,1047]:[349,294]).forEach((hz,j)=>{
+ let osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+j*.105;
+ osc.frequency.value=hz;osc.connect(gain);gain.connect(audio.destination);
+ gain.gain.setValueAtTime(.055,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.32);osc.start(t);osc.stop(t+.34);
+ });
+ }catch(e){}
+ if(word)try{let u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+function burst(){
+ for(let j=0;j<52;j++){
+ const p=document.createElement('i');
+ p.style.cssText='left:'+Math.random()*100+'%;background:'+['#ff6469','#ffde3d','#8858eb','#1eb894','#fff'][j%5]+';animation-delay:'+Math.random()*.55+'s';
+ $('main').appendChild(p);setTimeout(()=>p.remove(),2600);
+ }
+}
+function round(){
+ busy=false;score();answers.innerHTML='';title.textContent='What animal is it?';
+ let a=deck[n];draw(a);
+ shuffle([a,...shuffle(names.filter(w=>w!==a)).slice(0,2)]).forEach(w=>{
+ let btn=document.createElement('button');btn.textContent=w;answers.appendChild(btn);
+ btn.onclick=()=>{
+ if(busy)return;
+ if(w!==a){
+ title.textContent='Try again!';btn.className='no';play('');
+ setTimeout(()=>btn.className='',500);return;
+ }
+ busy=true;btn.className='yes';title.textContent="Great! It’s a "+a+"!";
+ n++;score();play(a);burst();runner.className='go';$('#shadow').style.opacity=0;
+ setTimeout(()=>{
+ runner.className='';$('#shadow').style.opacity=1;
+ if(n<8)return round();
+ title.textContent='8 stars! Well done!';burst();
+ answers.innerHTML='<button class="yes">Play again ↻</button>';
+ answers.firstChild.onclick=()=>{n=0;deck=shuffle(names.slice());round()};
+ },2750);
+ };
+ });
+}
+$('#sound').onclick=()=>{
+ on=!on;$('#sound').setAttribute('aria-pressed',String(on));
+ $('#waves').setAttribute('d',on?'M19 10Q23 14 19 18M22 6Q30 14 22 22':'M19 10L26 18M19 18L26 10');
+ if(!on&&window.speechSynthesis)speechSynthesis.cancel();
+};
+const root=document.documentElement;
+if(!root.requestFullscreen&&!root.webkitRequestFullscreen)$('#full').style.display='none';
+$('#full').onclick=()=>{
+ if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+ else (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
+};
+round();
+</script>
+</main></html>
