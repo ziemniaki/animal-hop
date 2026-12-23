@@ -70,9 +70,16 @@ header{position:relative;z-index:2}
 @media(max-aspect-ratio:6/5){#score{top:12vh}h1{margin-top:7vh;font-size:min(5vh,7vw)}#lessons a,#test{font-size:3.25vw;padding:0 1.3vw;min-height:44px}#kitchen{height:46%!important}#notice{top:27%}}
 @media(max-aspect-ratio:1/1){.food main:before{height:calc(25% + 9vw)}}
 @media(prefers-reduced-motion:reduce){.eat .bite{opacity:0}}
+
+.zoo{background:linear-gradient(#64dbe7,#fff3b7 58%)}
+.zoo #land use[href="#tree"]{opacity:.5}
+.trunk{transform-origin:180px 169px;animation:swing 2.3s ease-in-out infinite}
+@keyframes swing{50%{transform:rotate(-25deg)}}
+#lessons a{margin-right:.5vmin}
+@media(min-aspect-ratio:6/5) and (max-aspect-ratio:8/5){#lessons a{font-size:2.2vmin;padding:0 1.1vmin}}
 </style>
 <main>
-<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a></nav><div id="score"></div><nav>
+<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a><a href="?zoo">Zoo</a></nav><div id="score"></div><nav>
 <button id="test">Test ♪</button><button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M3 10H8L15 4V24L8 18H3Z" fill="currentColor"/><path id="waves" d="M19 10Q23 14 19 18M22 6Q30 14 22 22"/></svg></button>
 <button id="full" aria-label="Full screen"><svg viewBox="0 0 28 28"><path d="M4 10V4H10M18 4H24V10M24 18V24H18M10 24H4V18"/></svg></button>
 </nav></header>
@@ -108,7 +115,7 @@ header{position:relative;z-index:2}
 <g id="dish"></g></svg>
 <footer></footer>
 </main>
-<script src="voice.js"></script><script>
+<script src="voice.js"></script><script src="zoo-voice.js"></script><script>
 const $=s=>document.querySelector(s),pet=$('#pet'),runner=$('#runner'),title=$('h1'),answers=$('footer');
 let garden='';
 for(let j=0;j<68;j++){
@@ -169,11 +176,51 @@ function child(girl){
 }
 $('#kids').innerHTML='<g transform="translate(199 157)">'+child(true)+'</g><g transform="translate(801 157)">'+child(false)+'</g>';
 
+const zooColors={lion:'#ffb634',elephant:'#849fce',tiger:'#ff9228',zebra:'#fffdf3',giraffe:'#ffc348',monkey:'#995136',penguin:'#24344c',hippo:'#a68cc5'};
+const zoo=location.search==='?zoo';
+if(zoo){
+ document.body.classList.add('zoo');
+ $('#garden').insertAdjacentHTML('beforeend', [0,1].map(i=>'<g transform="translate('+(i?1440:0)+' 0) scale('+(i?-1:1)+' 1)">'+
+ line('M156 328Q166 197 99 97',26,'#996038')+
+ [0,1,2,3].map(j=>line('M'+(118+j*11)+' '+(163+j*37)+'l18 -5',7,'#c48342')).join('')+
+ [-67,-26,14,55,115,159,202].map((r,j)=>'<g transform="translate(101 98) rotate('+r+')">'+path('M0 0Q91 -95 167 20Q130 0 106 5L87 -11L91 3Q41 -3 0 0',j%2?'#12846d':'#28ab76')+'</g>').join('')+
+ oval(89,109,18,19,'#713e2e')+oval(117,113,17,17,'#905539')+'</g>').join(''));
+}
+function zooPet(a){
+ const c=zooColors[a],lion=a==='lion',tiger=a==='tiger',monkey=a==='monkey',hip=a==='hippo',bird=a==='penguin',ele=a==='elephant',gir=a==='giraffe',zeb=a==='zebra';
+ const brown='#a44b22',peach='#ffcf91',black='#273149',both=f=>f+'<g transform="translate(360 0) scale(-1 1)">'+f+'</g>';
+ const foot=bird?'#ff9b17':zeb||gir?black:monkey?peach:c;
+ const leg=(x,k)=>'<g class="leg '+k+'">'+line('M'+x+' 260v38',gir?20:34,c)+oval(x,300, bird?38:gir?16:23,14,foot)+'</g>';
+ let tail=monkey?line('M140 263C-2 311 1 155 58 194Q89 219 52 226',19,c):
+ bird||ele||hip?'':line('M125 259Q30 285 33 183',13,c)+oval(33,182,12,22,tiger||zeb?black:brown,-20);
+ const tummy=bird?oval(180,204,110,101,c)+both(oval(79,222,22,57,c,28))+oval(180,217,84,78,cream):
+ oval(168,237,ele||hip?119:96,58,c)+oval(185,250,59,40,ele?'#aabfe5':hip?'#c5afdb':cream);
+ let markings=tiger||zeb?path('M86 214l31 33 -12 -47 29 31 -6 -37 36 42 -8 -53Z',black):'';
+ if(gir)markings=line('M189 233L183 114',55,c)+oval(173,171,13,16,brown)+oval(201,198,13,14,brown)+oval(109,230,18,19,brown)+oval(145,207,14,12,brown);
+ const legs=both(leg(120,'')); 
+ const body='<g class="tail">'+tail+'</g>'+(bird?'':leg(133,'back')+leg(207,''))+tummy+markings+(bird?legs:leg(95,'')+leg(242,'back'));
+ let ears=both(oval(99,81,monkey?44:31,monkey?44:31,c)+oval(99,81,monkey?30:19,monkey?30:19,monkey?peach:pink));
+ if(ele)ears=both(oval(75,144,65,91,c,8)+oval(73,144,50,73,'#d7a8c6',8));
+ if(gir||zeb)ears=both(oval(80,82,24,49,c,-54)+oval(78,82,13,30,pink,-54))+(gir?both(line('M139 60L132 15',14,c)+oval(132,15,16,16,brown)):path('M151 62L134 14L168 29L181 1L196 24L224 9L209 66Z',black));
+ if(hip)ears=both(oval(112,66,21,30,c,-27)+oval(112,65,12,18,pink,-27)+oval(130,110,45,46,c));
+ let face=oval(180,139,106,94,c);
+ if(monkey||bird)face+=both(oval(140,148,52,68,bird?cream:peach))+oval(180,182,66,44,bird?cream:peach);
+ if(tiger||zeb)face+=both(path('M74 127L117 140L78 108ZM77 159L115 161L75 142ZM113 67L149 105L135 54Z',black))+path('M160 47Q180 42 200 47L180 104Z',black);
+ if(gir)face+=both(oval(105,99,15,13,brown)+oval(126,74,14,10,brown))+oval(180,63,21,15,brown);
+ const eyes='<g class="eyes">'+both(oval(135,hip?116:135,14,18,ink)+oval(131,hip?110:129,5,6,'white'))+'</g>';
+ let muzzle=oval(180,189,62,41,cream)+oval(180,173,20,13,ink)+line('M155 194Q180 220 205 194',6,ink);
+ if(hip||gir||zeb)muzzle=oval(180,194,hip?119:82,hip?62:49,zeb?black:gir?peach:'#cbb3df')+both(oval(143,181,9,13,zeb?'#8792aa':ink,20))+line('M148 207Q180 233 212 207',6,zeb?cream:ink)+(hip?both(line('M155 218v11',13,'white')):'');
+ if(ele)muzzle=both(path('M149 177Q144 211 116 213Q153 228 162 188',cream))+'<g class="trunk">'+line('M180 169Q176 294 248 236',43,c)+line('M168 194h23M169 209h23',4,'#586e9d')+oval(250,234,19,10,'#6079a4',39)+'</g>';
+ if(bird)muzzle=path('M142 166Q180 144 218 166L180 199Z','#ff9b17');
+ if(monkey)muzzle=both(oval(173,164,4,5,ink))+path('M143 178Q180 189 217 178Q180 249 143 178',ink)+oval(180,203,13,6,pink);
+ const mane=lion?Array.from({length:12},(_,i)=>'<g transform="rotate('+i*30+' 180 139)">'+oval(180,41,46,39,i%2?brown:'#bc5421')+'</g>').join('')+oval(180,139,126,122,brown):'';
+ pet.innerHTML=body+'<g transform="'+(gir?'translate(53 -4) scale(.68)':bird?'translate(13 0) scale(.93)':'')+'"><g id="head">'+mane+(bird?'':ears)+face+both(oval(112,160,14,7,'#ff9685'))+eyes+muzzle+'</g></g>';
+}
 const food=location.search.includes('food');
 document.body.classList.toggle('food',food);
-document.title=food?'Food | Animal Hop!':'Animals | Animal Hop!';
-$('#lessons').children[food?1:0].className='active';
-const names=Object.keys(food?foods:colors);
+document.title=zoo?'Zoo | Animal Hop!':food?'Food | Animal Hop!':'Animals | Animal Hop!';
+$('#lessons').children[zoo?2:food?1:0].className='active';
+const names=Object.keys(zoo?zooColors:food?foods:colors);
 function serve(a){
  const item='<g transform="scale(1.47)">'+foods[a]+'</g>';
  $('#kitchen').classList.remove('eat');
@@ -236,7 +283,7 @@ function burst(){
 }
 function round(){
  busy=false;score();answers.innerHTML='';title.textContent=food?'What food is it?':'What animal is it?';
- let a=deck[n];if(food)serve(a);else draw(a);
+ let a=deck[n];if(food)serve(a);else if(zoo)zooPet(a);else draw(a);
  shuffle([a,...shuffle(names.filter(w=>w!==a)).slice(0,2)]).forEach(w=>{
  let btn=document.createElement('button');btn.textContent=w;answers.appendChild(btn);
  btn.onclick=()=>{
@@ -245,7 +292,7 @@ function round(){
  title.textContent='Try again!';btn.className='no';play('');
  setTimeout(()=>btn.className='',500);return;
  }
- busy=true;btn.className='yes';title.textContent=food?"Yum! "+a[0].toUpperCase()+a.slice(1)+"!":"Great! It’s a "+a+"!";
+ busy=true;btn.className='yes';title.textContent=food?"Yum! "+a[0].toUpperCase()+a.slice(1)+"!":"Great! It’s "+(a==="elephant"?"an ":"a ")+a+"!";
  n++;score();play(a);burst();if(food){$('#kitchen').classList.add('eat');}else runner.className='go';$('#shadow').style.opacity=0;
  setTimeout(()=>{
  runner.className='';$('#shadow').style.opacity=1;
