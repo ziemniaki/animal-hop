@@ -42,18 +42,38 @@ h1{position:relative;font-size:min(6.6vh,8vw);text-align:center;margin:1vh 0;let
 @keyframes hop{50%{transform:translateY(-13%) rotate(5deg)}}
 @keyframes shake{25%,75%{transform:translateX(-1vw)}50%{transform:translateX(1vw)}}
 footer{position:absolute;bottom:6%;width:100%;height:16%}
-footer button{width:26%;height:100%;margin:0 1.25%;font-size:min(7.5vh,6vw);letter-spacing:-.035em;box-shadow:0 1vmin #d6bd8b,0 1.7vmin #35502a33;border:.55vmin solid white;background:#fff9e9}
+footer button{width:26%;height:100%;margin:0 1.25%;font-size:min(7vh,4.35vw);letter-spacing:-.035em;box-shadow:0 1vmin #d6bd8b,0 1.7vmin #35502a33;border:.55vmin solid white;background:#fff9e9}
 footer .no{background:#ffdfcd;animation:shake .34s;box-shadow:0 1vmin #e39070}
 footer .yes{background:#226449;color:white;box-shadow:0 1vmin #134935}
 footer button:only-child{width:46%;font-size:min(6vh,7vw)}
 i{position:absolute;top:-5%;width:1.5vmin;height:2.7vmin;border-radius:30%;animation:fall 1.9s linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translate(8vw,110vh) rotate(680deg)}}
-@media(max-aspect-ratio:1/1){#score{top:12%;font-size:4vw}h1{margin-top:7vh}#runner{width:90vw;margin-left:-45vw;bottom:25%;height:45%}footer{height:13%;bottom:9%}footer button{width:30%;font-size:7vw}b{font-size:6vw}}
+@media(max-aspect-ratio:1/1){#score{top:12%;font-size:4vw}h1{margin-top:7vh}#runner{width:90vw;margin-left:-45vw;bottom:25%;height:45%}footer{height:13%;bottom:9%}footer button{width:30%;font-size:5.1vw}b{font-size:6vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}i{display:none}}
+
+header{position:relative;z-index:2}
+#lessons a,#test{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#fffef6;color:inherit;padding:0 1.65vmin;height:7.6vmin;font-size:2.55vmin;border-radius:4vmin;box-shadow:0 .55vmin #4494ad55}
+#lessons a.active{background:#163d5a;color:white}
+#test{margin:0;width:auto}
+#notice{position:absolute;top:24%;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:4;background:white;border-radius:2vmin;padding:1vmin 2vmin}
+#notice:empty,#kitchen,.food #land,.food #runner{display:none}
+.food{background:repeating-linear-gradient(90deg,#ffedbe 0,#ffedbe 6vmin,#ffe8ae 6vmin,#ffe8ae 12vmin)}
+.food #kitchen{display:block;position:absolute;bottom:25%;left:0;width:100%;height:51%}
+.food main:before{content:'';position:absolute;bottom:0;height:34%;width:100%;background-color:#ed735b;background-image:linear-gradient(90deg,#ffffff32 50%,transparent 50%),linear-gradient(#ffffff32 50%,transparent 50%);background-size:10vmin 10vmin;border-top:1vmin solid #ffbb88}
+.smile{transform-origin:0 10px}
+.eat .smile{animation:chew 2.45s both}
+.eat .eyes{transform:scaleY(.21);animation:none}
+.eat .bite{animation:bite 1.24s both}
+.eat .right{animation-delay:.21s;animation-fill-mode:forwards}
+@keyframes bite{0%{transform:translate(500px,286px)}45%{transform:translate(360px,100px) scale(.6)}80%{transform:translate(199px,210px) scale(.32)}95%,100%{transform:translate(199px,210px) scale(0)}}
+@keyframes chew{30%,54%{transform:scale(.88,1.58)}59%,73%,87%{transform:scale(.53,.16)}66%,80%{transform:scale(.63,.65)}}
+@media(max-aspect-ratio:6/5){#score{top:12vh}h1{margin-top:7vh;font-size:min(5vh,7vw)}#lessons a,#test{font-size:3.25vw;padding:0 1.3vw;min-height:44px}#kitchen{height:46%!important}#notice{top:27%}}
+@media(max-aspect-ratio:1/1){.food main:before{height:calc(25% + 9vw)}}
+@media(prefers-reduced-motion:reduce){.eat .bite{opacity:0}}
 </style>
 <main>
-<header><b>Animal <em>Hop!</em></b><div id="score"></div><nav>
-<button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M3 10H8L15 4V24L8 18H3Z" fill="currentColor"/><path id="waves" d="M19 10Q23 14 19 18M22 6Q30 14 22 22"/></svg></button>
+<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a></nav><div id="score"></div><nav>
+<button id="test">Test ♪</button><button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M3 10H8L15 4V24L8 18H3Z" fill="currentColor"/><path id="waves" d="M19 10Q23 14 19 18M22 6Q30 14 22 22"/></svg></button>
 <button id="full" aria-label="Full screen"><svg viewBox="0 0 28 28"><path d="M4 10V4H10M18 4H24V10M24 18V24H18M10 24H4V18"/></svg></button>
 </nav></header>
 <svg id="land" viewBox="0 0 1440 600" preserveAspectRatio="none" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -78,9 +98,17 @@ i{position:absolute;top:-5%;width:1.5vmin;height:2.7vmin;border-radius:30%;anima
 </svg>
 <h1 aria-live="polite">What animal is it?</h1>
 <div id="runner"><svg id="pet" viewBox="0 0 360 320" preserveAspectRatio="xMidYMax meet"></svg></div>
+<div id="notice" role="status"></div>
+<svg id="kitchen" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMax meet">
+<defs><clipPath id="shirt"><rect x="-130" y="0" width="260" height="186"/></clipPath></defs><g id="kids"></g>
+<ellipse cx="500" cy="370" rx="191" ry="51" fill="#b147374d"/>
+<ellipse cx="500" cy="358" rx="197" ry="55" fill="#acddec"/>
+<ellipse cx="500" cy="347" rx="197" ry="55" fill="#fffdf7"/>
+<ellipse cx="500" cy="347" rx="172" ry="40" fill="#e1f6fc" stroke="#57b5c6" stroke-width="5"/>
+<g id="dish"></g></svg>
 <footer></footer>
 </main>
-<script>
+<script src="voice.js"></script><script>
 const $=s=>document.querySelector(s),pet=$('#pet'),runner=$('#runner'),title=$('h1'),answers=$('footer');
 let garden='';
 for(let j=0;j<68;j++){
@@ -117,28 +145,87 @@ function draw(a){
  path('M180 199Q200 209 220 199Q215 236 200 231Q182 229 180 199',ink)+oval(200,220,10,6,'#ff747a')+pair(()=>line('M200 188Q194 209 177 198',5,ink))+oval(200,183,15,10,mouse||rabbit||cat?'#ee7584':ink))+
  (cat||mouse?pair(()=>line('M123 190L78 182M125 201L81 210',4,ink)):'')+'</g>';
 }
-const names=Object.keys(colors);
+const foods={
+ apple:path('M0 -43 C-61 -83 -91 -17 -53 42 Q-34 74 0 59 Q46 81 64 7 C76 -57 38 -63 0 -43','#eb3945')+line('M0 -42Q0 -62 12 -78',8,'#743b26')+path('M1 -60Q-4 -92 -50 -85Q-35 -52 1 -60','#55a734')+line('M-42 -10Q-42 -25 -29 -31',10,'#ffb3a0'),
+ banana:path('M-71 7Q28 54 41 -58L34 -73L49 -81L58 -58Q91 73 -48 49Q-69 41 -71 7','#ffbd27')+path('M-71 7Q28 54 41 -58L34 -73L49 -81L54 -52Q49 50 -64 27','#ffe555')+line('M38 -75L48 -80M-72 9L-70 18',8,'#784427'),
+ pizza:path('M-69 -52L-5 75Q0 84 5 75L69 -52Q0 -89 -69 -52','#ef852c')+path('M-63 -48L0 67L63 -48Q0 -75 -63 -48','#ffcf4f')+line('M-64 -51Q0 -83 64 -51',22,'#cd6329')+line('M-64 -56Q0 -88 64 -56',15,'#f8a552')+oval(-27,-27,15,15,'#df3825')+oval(21,-26,15,15,'#df3825')+oval(0,14,14,14,'#e13424')+line('M-8 -42l4 4M23 1l4 -6M-27 4l4 4',6,'#519943'),
+ carrot:'<g transform="rotate(32)">'+line('M0 -35L-25 -70M0 -35V-82M0 -35L26 -73',16,'#4ba443')+path('M-38 -19Q-42 -55 0 -52Q42 -55 38 -19Q31 20 6 80Q0 91 -6 80Q-31 20 -38 -19','#ff7a19')+line('M-34 -15h22M29 5H9M-19 39H-5',6,'#d95112')+line('M-21 -31L-8 -34',7,'#ffbd4e')+'</g>',
+ cheese:path('M-75 -6L31 -65Q73 -47 75 -12V43L-75 61Z','#ffa126')+path('M-75 -6L31 -65Q73 -47 75 -12Z','#ffe264')+oval(17,-34,18,8,'#ed951f')+oval(-47,25,14,14,'#d8771c')+oval(2,11,10,10,'#d8771c')+oval(43,24,16,14,'#d8771c'),
+ bread:'<g transform="rotate(-12)">'+path('M-86 10Q-87 -58 2 -58Q90 -58 90 12Q90 62 -18 56Q-87 55 -86 10','#bc5b24')+oval(2,-3,88,49,'#ed9238')+oval(-39,-28,8,19,'#ffdc89',-29)+oval(-2,-34,8,21,'#ffdc89',-29)+oval(36,-27,8,19,'#ffdc89',-29)+'</g>',
+ cake:path('M-72 -21H72V61H-72Z','#b84f39')+line('M-65 18H65',14,'#ffca99')+path('M-72 -28L15 -65L72 -28V-3Q56 17 45 -6T17 -6T-13 -6T-45 -6Q-56 12 -72 -5Z','#ff86ab')+path('M-72 -28L15 -65L72 -28Z','#ffcade')+line('M5 -57Q8 -82 27 -89',5,'#438345')+oval(4,-58,17,17,'#db1c46'),
+ strawberry:path('M-64 -9C-79 -84 79 -84 64 -9Q57 33 12 70Q0 78 -12 70Q-57 33 -64 -9','#ea304c')+path('M0 -49L-8 -80L6 -81L9 -54L54 -65L27 -43L46 -22L11 -35L-4 -12L-16 -36L-48 -20L-34 -43L-56 -64Z','#3c993e')+[-40,-20,0,20,40].map(x=>oval(x,0,3,6,cream)+oval(x*.6,26+Math.abs(x)%40,3,5,cream)).join('')
+};
+function child(girl){
+ const skin=girl?'#aa5938':'#ffbb86',hair=girl?'#3e2130':'#8c4026',shirt=girl?'#ac65db':'#167ab6';
+ return (girl?oval(-102,-63,57,56,hair)+oval(102,-63,57,56,hair):'')+
+ '<g clip-path="url(#shirt)">'+oval(0,176,112,104,shirt)+line('M-80 126H80M-96 164H96',13,'#fff6dc88')+'</g>'+
+ oval(0,-12,122,118,hair)+oval(-112,24,23,26,skin)+oval(112,24,23,26,skin)+oval(0,6,111,102,skin)+
+ (girl?path('M-113 0Q-145 -121 7 -122Q130 -119 113 0Q26 -24 7 -72Q-9 -24 -113 0',hair)+oval(-78,-83,18,10,'#ffd342',-34):
+ path('M-113 0Q-146 -91 -53 -116L-62 -141L-14 -125L26 -150L27 -125Q124 -124 112 0L64 -60Q47 -35 -20 -27L-10 -52Q-58 -16 -92 -29Z',hair))+
+ oval(-75,40,22,10,'#ed7064')+oval(75,40,22,10,'#ed7064')+
+ [-1,1].map(s=>'<g transform="translate('+s*48+' 12)"><g class="eyes">'+oval(0,0,13,18,ink)+oval(-4,-6,5,6,'white')+'</g></g>').join('')+
+ '<g transform="translate(0 53)"><g class="smile">'+path('M-39 -8Q0 5 39 -8Q34 32 0 32Q-34 32 -39 -8',ink)+path('M-30 -5Q0 5 30 -5Q27 8 0 8Q-27 8 -30 -5','white')+oval(0,23,17,7,'#fb6a80')+'</g></g>'+
+ [-1,1].map(s=>'<g transform="translate('+s*84+' 186)">'+oval(0,0,32,21,skin)+line('M-9 12v5M9 12v5',4,'#80332455')+'</g>').join('');
+}
+$('#kids').innerHTML='<g transform="translate(199 157)">'+child(true)+'</g><g transform="translate(801 157)">'+child(false)+'</g>';
+
+const food=location.search.includes('food');
+document.body.classList.toggle('food',food);
+document.title=food?'Food | Animal Hop!':'Animals | Animal Hop!';
+$('#lessons').children[food?1:0].className='active';
+const names=Object.keys(food?foods:colors);
+function serve(a){
+ const item='<g transform="scale(1.47)">'+foods[a]+'</g>';
+ $('#kitchen').classList.remove('eat');
+ $('#dish').innerHTML='<g class="bite" transform="translate(500 286)">'+item+'</g><g transform="translate(1000 0) scale(-1 1)"><g class="bite right" transform="translate(500 286) scale(-1 1)">'+item+'</g></g>';
+}
+
 function shuffle(arr){
  for(let j=arr.length-1;j>0;j--){
  let k=Math.floor(Math.random()*(j+1));[arr[j],arr[k]]=[arr[k],arr[j]];
  }return arr;
 }
-let deck=['fox',...shuffle(names.slice(1))],n=0,busy=false,audio,on=true;
+let deck=[names[0],...shuffle(names.slice(1))],n=0,busy=false,audio,on=true;
 function score(){
  $('#score').innerHTML=names.map((_,j)=>'<svg viewBox="0 0 32 32"><path stroke-linejoin="round" stroke-width="3" stroke="'+(j<n?'#e69a10':'#c3dbe0')+'" fill="'+(j<n?'#ffce32':'#e1eff0')+'" d="M16 3L20 11L29 12L22 19L24 28L16 24L8 28L10 19L3 12L12 11Z"/></svg>').join('')+'<span>'+n+' / 8</span>';
 }
+
+const speaker=new Audio();
+let noteTimer,request=0;
+function note(msg){
+ clearTimeout(noteTimer);$('#notice').textContent=msg;
+ noteTimer=setTimeout(()=>$('#notice').textContent='',2500);
+}
+function speak(word){
+ const token=++request;
+ let failed=false;
+ function fallback(err){
+ if(token!==request||failed||!on)return;
+ failed=true;console.warn('Recording unavailable',err);note('Audio error');
+ try{
+ let u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u);
+ }catch(e){console.warn(e)}
+ }
+ try{
+ speaker.src='data:audio/mpeg;base64,'+window.wordsAudio[word];
+ speaker.onerror=fallback;
+ speaker.onplaying=()=>{if(word==='hello')note('Hello! ♪')};
+ const result=speaker.play();if(result)result.catch(fallback);
+ }catch(e){fallback(e)}
+}
+$('#test').onclick=()=>{if(!on)$('#sound').click();speak('hello')};
 function play(word){
  if(!on)return;
  try{
+ if(word)speak(word);
  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
  audio.resume();
  (word?[523,659,784,1047]:[349,294]).forEach((hz,j)=>{
  let osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+j*.105;
  osc.frequency.value=hz;osc.connect(gain);gain.connect(audio.destination);
- gain.gain.setValueAtTime(.055,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.32);osc.start(t);osc.stop(t+.34);
+ gain.gain.setValueAtTime(word ? .025 : .055,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.32);osc.start(t);osc.stop(t+.34);
  });
- }catch(e){}
- if(word)try{let u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+ }catch(e){console.warn(e)}
 }
 function burst(){
  for(let j=0;j<52;j++){
@@ -148,8 +235,8 @@ function burst(){
  }
 }
 function round(){
- busy=false;score();answers.innerHTML='';title.textContent='What animal is it?';
- let a=deck[n];draw(a);
+ busy=false;score();answers.innerHTML='';title.textContent=food?'What food is it?':'What animal is it?';
+ let a=deck[n];if(food)serve(a);else draw(a);
  shuffle([a,...shuffle(names.filter(w=>w!==a)).slice(0,2)]).forEach(w=>{
  let btn=document.createElement('button');btn.textContent=w;answers.appendChild(btn);
  btn.onclick=()=>{
@@ -158,8 +245,8 @@ function round(){
  title.textContent='Try again!';btn.className='no';play('');
  setTimeout(()=>btn.className='',500);return;
  }
- busy=true;btn.className='yes';title.textContent="Great! It’s a "+a+"!";
- n++;score();play(a);burst();runner.className='go';$('#shadow').style.opacity=0;
+ busy=true;btn.className='yes';title.textContent=food?"Yum! "+a[0].toUpperCase()+a.slice(1)+"!":"Great! It’s a "+a+"!";
+ n++;score();play(a);burst();if(food){$('#kitchen').classList.add('eat');}else runner.className='go';$('#shadow').style.opacity=0;
  setTimeout(()=>{
  runner.className='';$('#shadow').style.opacity=1;
  if(n<8)return round();
@@ -173,6 +260,7 @@ function round(){
 $('#sound').onclick=()=>{
  on=!on;$('#sound').setAttribute('aria-pressed',String(on));
  $('#waves').setAttribute('d',on?'M19 10Q23 14 19 18M22 6Q30 14 22 22':'M19 10L26 18M19 18L26 10');
+ if(!on){request++;speaker.pause();if(audio)audio.suspend()}
  if(!on&&window.speechSynthesis)speechSynthesis.cancel();
 };
 const root=document.documentElement;
