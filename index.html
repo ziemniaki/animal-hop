@@ -379,6 +379,12 @@ if(city){
 function showCity(word){
  const i=names.indexOf(word);
  const card=$('#postcard');
+ card.style.backgroundSize=word==='stairs'?'100% 100%':'';
+ if(word==='stairs'){
+  card.style.backgroundImage='url("'+window.cityStairs+'")';
+  card.style.backgroundPosition='center';
+  return;
+ }
  card.style.backgroundImage='url("'+(i<4?window.cityb1:window.city66)+'")';
  card.style.backgroundPosition=(i%2?'99.5%':'0.5%')+' '+(i%4>=2?'99.5%':'0.5%');
 }
@@ -397,6 +403,7 @@ function shuffle(arr){
  }return arr;
 }
 let deck=[names[0],...shuffle(names.slice(1))],n=0,busy=false,audio,on=true;
+if(city && location.hash==='#stairs') deck=['stairs',...shuffle(names.filter(w=>w!=='stairs'))];
 function score(){
  $('#score').innerHTML=names.map((_,j)=>'<svg viewBox="0 0 32 32"><path stroke-linejoin="round" stroke-width="3" stroke="'+(j<n?'#e69a10':'#c3dbe0')+'" fill="'+(j<n?'#ffce32':'#e1eff0')+'" d="M16 3L20 11L29 12L22 19L24 28L16 24L8 28L10 19L3 12L12 11Z"/></svg>').join('')+'<span>'+n+' / 8</span>';
 }
@@ -484,7 +491,7 @@ $('#full').onclick=()=>{
 async function startCity(){
  title.textContent='Gorzów…';
  try{
- await Promise.all(['voice','b1','66'].map(key=>new Promise((resolve,reject)=>{
+ await Promise.all(['voice','b1','66','stairs'].map(key=>new Promise((resolve,reject)=>{
   const script=document.createElement('script');
   script.onload=resolve;script.onerror=reject;
   script.src='gorzow-'+key+'.js';document.head.appendChild(script);
