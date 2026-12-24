@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" translate="no">
+<html lang="en-US" translate="no">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Animal Hop!</title>
@@ -168,7 +168,7 @@ h1{margin-top:1vh}
 <g id="dish"></g></svg>
 <footer></footer>
 </main>
-<script src="voice.js"></script><script src="zoo-voice.js"></script><script src="bela-voice.js"></script><script>
+<script src="voice.js?us1"></script><script src="zoo-voice.js?us1"></script><script src="bela-voice.js?us1"></script><script>
 const $=s=>document.querySelector(s),pet=$('#pet'),runner=$('#runner'),title=$('h1'),answers=$('footer');
 let garden='';
 for(let j=0;j<68;j++){
@@ -414,19 +414,26 @@ function note(msg){
  clearTimeout(noteTimer);$('#notice').textContent=msg;
  noteTimer=setTimeout(()=>$('#notice').textContent='',2500);
 }
-function speak(word){
+function speak(word,after){
  const token=++request;
  let failed=false;
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ function finish(){if(token===request && on && after)after()}
  function fallback(err){
  if(token!==request||failed||!on)return;
  failed=true;console.warn('Recording unavailable',err);note('Audio error');
  try{
- let u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u);
+ const us=speechSynthesis.getVoices().filter(v=>/^en[-_]US$/i.test(v.lang));
+ if(!us.length){note('US voice unavailable');return}
+ const u=new SpeechSynthesisUtterance(word);
+ u.lang='en-US';u.voice=us.find(v=>v.localService)||us[0];u.rate=.85;
+ u.onend=finish;speechSynthesis.speak(u);
  }catch(e){console.warn(e)}
  }
  try{
  speaker.src='data:audio/mpeg;base64,'+window.wordsAudio[word];
  speaker.onerror=fallback;
+ speaker.onended=()=>{if(!failed)finish()};
  speaker.onplaying=()=>{if(word==='hello')note('Hello! ♪')};
  const result=speaker.play();if(result)result.catch(fallback);
  }catch(e){fallback(e)}
@@ -435,9 +442,15 @@ $('#test').onclick=()=>{if(!on)$('#sound').click();speak('hello')};
 function play(word){
  if(!on)return;
  try{
- if(word)speak(word);
+ if(word)speak(word,()=>chime(word));
  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
  audio.resume();
+ if(!word)chime(word);
+ }catch(e){console.warn(e)}
+}
+function chime(word){
+ if(!audio||!on)return;
+ try{
  (word?[523,659,784,1047]:[349,294]).forEach((hz,j)=>{
  let osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+j*.105;
  osc.frequency.value=hz;osc.connect(gain);gain.connect(audio.destination);
@@ -494,7 +507,7 @@ async function startCity(){
  await Promise.all(['voice','b1','66','stairs'].map(key=>new Promise((resolve,reject)=>{
   const script=document.createElement('script');
   script.onload=resolve;script.onerror=reject;
-  script.src='gorzow-'+key+'.js';document.head.appendChild(script);
+  script.src='gorzow-'+key+'.js'+(key==='voice'?'?us1':'');document.head.appendChild(script);
  })));
  round();
  }catch(e){
