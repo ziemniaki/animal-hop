@@ -94,7 +94,7 @@ header{position:relative;z-index:2}
 .bela #shadow{display:none}#motion{font-family:Arial,sans-serif;font-weight:bold}
 #lessons a{font-size:2.5vmin;padding:0 1.15vmin}
 i{z-index:5;top:-3%;width:1.9vmin;height:3vmin}
-@media(max-aspect-ratio:3/2){
+@media(max-aspect-ratio:17/10){
 #score{top:11.5vh;padding:.45vmin 1.5vmin}
 h1{margin-top:5.5vh;font-size:min(5vh,6vw)}
 #lessons a{font-size:2.8vmin;padding:0 1.6vmin}
@@ -106,9 +106,33 @@ header{padding:0 1vw}
 nav button{min-width:9.6vw;margin-left:.6vw}
 .bela #runner{width:98vw;margin-left:-49vw;height:44%}
 }
+
+.city #shadow,.city #pet{display:none}
+.city #runner{width:min(75vh,92vw);height:min(50vh,61.33vw);margin:0;bottom:49.6%;transform:translate(-50%,50%)}
+#postcard{width:100%;height:100%;background-size:202% 202%;border-radius:3vmin;box-shadow:0 0 0 .85vmin white,0 1.8vmin 2vmin #173d5440}
+.won #postcard{animation:cheer .8s ease-out;box-shadow:0 0 0 .85vmin #ffda44,0 1.8vmin 2vmin #173d5440}
+@keyframes cheer{35%{transform:rotate(-3deg) scale(1.04)}70%{transform:rotate(2deg)}}
+@media(max-aspect-ratio:17/10){
+.city #runner{width:min(69vh,92vw);height:min(46vh,61.33vw);bottom:49.6%}
+}
+@media(max-aspect-ratio:6/5){
+#lessons a,#test{font-size:2.7vmin;padding:0 .85vmin}
+nav button{margin-left:.5vmin}
+}
+@media(max-aspect-ratio:1/1){
+.city footer button:not(:only-child){font-size:5vw}
+.city #runner{bottom:51%}
+}
+@media(max-width:520px) and (orientation:portrait){
+header{flex-direction:column;height:16%;justify-content:space-evenly}
+#lessons a,#test{font-size:3.6vw;padding:0 2vw}
+#score{left:2vw;transform:none;top:auto;bottom:2vh;height:44px;box-sizing:border-box}
+header nav:last-child{align-self:flex-end}
+h1{margin-top:1vh}
+}
 </style>
 <main>
-<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a><a href="?zoo">Zoo</a><a href="?bela">Beła</a></nav><div id="score"></div><nav>
+<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a><a href="?zoo">Zoo</a><a href="?bela">Beła</a><a href="?gorzow">Gorzów</a></nav><div id="score"></div><nav>
 <button id="motion">Ⅱ</button><button id="test">Test ♪</button><button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M3 10H8L15 4V24L8 18H3Z" fill="currentColor"/><path id="waves" d="M19 10Q23 14 19 18M22 6Q30 14 22 22"/></svg></button>
 <button id="full" aria-label="Full screen"><svg viewBox="0 0 28 28"><path d="M4 10V4H10M18 4H24V10M24 18V24H18M10 24H4V18"/></svg></button>
 </nav></header>
@@ -341,9 +365,26 @@ function showBela(a){
 }
 const food=location.search.includes('food');
 document.body.classList.toggle('food',food);
-document.title=bela?'Beła | Animal Hop!':zoo?'Zoo | Animal Hop!':food?'Food | Animal Hop!':'Animals | Animal Hop!';
-$('#lessons').children[bela?3:zoo?2:food?1:0].className='active';
-const names=Object.keys(bela?actions:zoo?zooColors:food?foods:colors);
+const city=location.search==='?gorzow';
+const places={
+ cathedral:'Katedra w Gorzowie', statue:'Pomnik Edwarda Jancarza',
+ stadium:'Stadion żużlowy', spider:'Dominanta „Pająk”',
+ stairs:'Schody donikąd', park:'Park Róż',
+ mall:'Galeria Askana', wall:'Fragment murów obronnych'
+};
+if(city){
+ document.body.classList.add('city');
+ runner.insertAdjacentHTML('beforeend','<div id="postcard"></div>');
+}
+function showCity(word){
+ const i=names.indexOf(word);
+ const card=$('#postcard');
+ card.style.backgroundImage='url("'+(i<4?window.cityb1:window.city66)+'")';
+ card.style.backgroundPosition=(i%2?'99.5%':'0.5%')+' '+(i%4>=2?'99.5%':'0.5%');
+}
+document.title=city?'Gorzów | Animal Hop!':bela?'Beła | Animal Hop!':zoo?'Zoo | Animal Hop!':food?'Food | Animal Hop!':'Animals | Animal Hop!';
+$('#lessons').children[city?4:bela?3:zoo?2:food?1:0].className='active';
+const names=Object.keys(city?places:bela?actions:zoo?zooColors:food?foods:colors);
 function serve(a){
  const item='<g transform="scale(1.47)">'+foods[a]+'</g>';
  $('#kitchen').classList.remove('eat');
@@ -405,9 +446,10 @@ function burst(){
  }
 }
 function round(){
- busy=false;score();answers.innerHTML='';title.textContent=bela?'What is Beła doing?':food?'What food is it?':'What animal is it?';
- let a=deck[n];if(bela)showBela(a);else if(food)serve(a);else if(zoo)zooPet(a);else draw(a);
- shuffle([a,...shuffle(names.filter(w=>w!==a)).slice(0,2)]).forEach(w=>{
+ busy=false;score();answers.innerHTML='';title.textContent=city?'What can you see?':bela?'What is Beła doing?':food?'What food is it?':'What animal is it?';
+ let a=deck[n];if(city)showCity(a);else if(bela)showBela(a);else if(food)serve(a);else if(zoo)zooPet(a);else draw(a);
+ const distractors=names.filter(w=>w!==a&&!(city&&a==='stairs'&&w==='park'));
+ shuffle([a,...shuffle(distractors).slice(0,2)]).forEach(w=>{
  let btn=document.createElement('button');btn.textContent=w;answers.appendChild(btn);
  btn.onclick=()=>{
  if(busy)return;
@@ -415,8 +457,8 @@ function round(){
  title.textContent='Try again!';btn.className='no';play('');
  setTimeout(()=>btn.className='',500);return;
  }
- busy=true;btn.className='yes';title.textContent=bela?'Beła is '+actions[a]+'!':food?"Yum! "+a[0].toUpperCase()+a.slice(1)+"!":"Great! It’s "+(a==="elephant"?"an ":"a ")+a+"!";
- n++;score();play(a);burst();if(food){$('#kitchen').classList.add('eat');}else if(!bela)runner.className='go';$('#shadow').style.opacity=0;
+ busy=true;btn.className='yes';title.textContent=city?places[a]:bela?'Beła is '+actions[a]+'!':food?"Yum! "+a[0].toUpperCase()+a.slice(1)+"!":"Great! It’s "+(a==="elephant"?"an ":"a ")+a+"!";
+ n++;score();play(a);burst();if(food){$('#kitchen').classList.add('eat');}else if(city)runner.className='won';else if(!bela)runner.className='go';$('#shadow').style.opacity=0;
  setTimeout(()=>{
  runner.className='';$('#shadow').style.opacity=1;
  if(n<8)return round();
@@ -439,6 +481,21 @@ $('#full').onclick=()=>{
  if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);
  else (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
 };
-round();
+async function startCity(){
+ title.textContent='Gorzów…';
+ try{
+ await Promise.all(['voice','b1','66'].map(key=>new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.onload=resolve;script.onerror=reject;
+  script.src='gorzow-'+key+'.js';document.head.appendChild(script);
+ })));
+ round();
+ }catch(e){
+ title.textContent='Could not load Gorzów';
+ answers.innerHTML='<button>Try again</button>';
+ answers.firstChild.onclick=()=>location.reload();
+ }
+}
+if(city)startCity();else round();
 </script>
 </main></html>
