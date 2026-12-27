@@ -130,9 +130,32 @@ header{flex-direction:column;height:16%;justify-content:space-evenly}
 header nav:last-child{align-self:flex-end}
 h1{margin-top:1vh}
 }
+
+.vehicles{background:linear-gradient(#8edaf7,#e9fbff 62%,#d1eabc 62%,#b1da95)}
+.vehicles #land{display:none}
+.vehicles #runner{width:min(94vmin,85vw);margin:0;height:57%;bottom:23%;transform:translateX(-50%)}
+.vehicles #pet{overflow:visible}
+.vehicle-wheel,.vehicle-rotor,.vehicle-art,.vehicle-smoke{transform-box:fill-box;transform-origin:center}
+.vehicle-win .vehicle-wheel{animation:wheelspin .48s linear infinite}
+.vehicle-win .vehicle-train .vehicle-smoke{animation:smokepuff .75s linear infinite}
+.vehicle-win .vehicle-car,.vehicle-win .vehicle-bus,.vehicle-win .vehicle-truck,.vehicle-win .vehicle-train,.vehicle-win .vehicle-bicycle{animation:drivepast 2.45s ease-in-out both}
+.vehicle-win .vehicle-airplane{animation:takeoff 2.45s ease-in-out both}
+.vehicle-win .vehicle-helicopter{animation:lift 2.45s ease-in-out both}
+.vehicle-win .vehicle-rotor{animation:rotor .14s linear infinite}
+.vehicle-win .vehicle-boat{animation:sailpast 2.45s ease-in-out both}
+@keyframes wheelspin{to{transform:rotate(360deg)}}
+@keyframes drivepast{0%,100%{transform:translateX(0)}40%,50%{transform:translateX(72px)}55%,61%{transform:translateX(72px) scaleX(-1)}82%,88%{transform:translateX(-68px) scaleX(-1)}90%{transform:translateX(-68px)}}
+@keyframes takeoff{0%,100%{transform:translate(0,0)}45%{transform:translate(62px,-68px) rotate(-15deg)}67%{transform:translate(-45px,-42px) rotate(5deg)}}
+@keyframes lift{0%,100%{transform:translate(0,0)}40%,65%{transform:translate(11px,-63px) rotate(-5deg)}}
+@keyframes rotor{50%{transform:scaleX(.14)}}
+@keyframes sailpast{0%,100%{transform:translate(0,0)}35%{transform:translate(48px,-7px) rotate(4deg)}75%{transform:translate(-46px,4px) rotate(-4deg)}}
+@keyframes smokepuff{to{transform:translate(-12px,-12px) scale(1.3);opacity:0}}
+@media(min-aspect-ratio:17/10){#lessons a{font-size:2.28vmin;padding:0 1.04vmin}}
+@media(max-aspect-ratio:17/10){#lessons a{font-size:2.55vmin;padding:0 1.1vmin}}
+@media(max-width:520px) and (orientation:portrait){#lessons{flex-wrap:wrap;justify-content:center;gap:3px}#lessons a{font-size:3.3vw;padding:0 1.6vw;height:34px;min-height:34px;margin:0}header{height:19%}.vehicles #runner{width:93vw;height:45%;bottom:28%}}
 </style>
 <main>
-<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a><a href="?zoo">Zoo</a><a href="?bela">Beła</a><a href="?gorzow">Gorzów</a></nav><div id="score"></div><nav>
+<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a><a href="?zoo">Zoo</a><a href="?bela">Beła</a><a href="?gorzow">Gorzów</a><a href="?vehicles">Vehicles</a></nav><div id="score"></div><nav>
 <button id="motion">Ⅱ</button><button id="test">Test ♪</button><button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M3 10H8L15 4V24L8 18H3Z" fill="currentColor"/><path id="waves" d="M19 10Q23 14 19 18M22 6Q30 14 22 22"/></svg></button>
 <button id="full" aria-label="Full screen"><svg viewBox="0 0 28 28"><path d="M4 10V4H10M18 4H24V10M24 18V24H18M10 24H4V18"/></svg></button>
 </nav></header>
@@ -168,7 +191,7 @@ h1{margin-top:1vh}
 <g id="dish"></g></svg>
 <footer></footer>
 </main>
-<script src="voice.js?us1"></script><script src="zoo-voice.js?us1"></script><script src="bela-voice.js?us1"></script><script>
+<script src="voice.js?us1"></script><script src="zoo-voice.js?us1"></script><script src="bela-voice.js?us1"></script><script src="vehicles-voice.js?v1"></script><script src="vehicles.js?v1"></script><script>
 const $=s=>document.querySelector(s),pet=$('#pet'),runner=$('#runner'),title=$('h1'),answers=$('footer');
 let garden='';
 for(let j=0;j<68;j++){
@@ -366,6 +389,8 @@ function showBela(a){
 const food=location.search.includes('food');
 document.body.classList.toggle('food',food);
 const city=location.search==='?gorzow';
+const vehicles=location.search==='?vehicles';
+if(vehicles)document.body.classList.add('vehicles');
 const places={
  cathedral:'Katedra w Gorzowie', statue:'Pomnik Edwarda Jancarza',
  stadium:'Stadion żużlowy', spider:'Dominanta „Pająk”',
@@ -388,9 +413,9 @@ function showCity(word){
  card.style.backgroundImage='url("'+(i<4?window.cityb1:window.city66)+'")';
  card.style.backgroundPosition=(i%2?'99.5%':'0.5%')+' '+(i%4>=2?'99.5%':'0.5%');
 }
-document.title=city?'Gorzów | Animal Hop!':bela?'Beła | Animal Hop!':zoo?'Zoo | Animal Hop!':food?'Food | Animal Hop!':'Animals | Animal Hop!';
-$('#lessons').children[city?4:bela?3:zoo?2:food?1:0].className='active';
-const names=Object.keys(city?places:bela?actions:zoo?zooColors:food?foods:colors);
+document.title=vehicles?'Vehicles | Animal Hop!':city?'Gorzów | Animal Hop!':bela?'Beła | Animal Hop!':zoo?'Zoo | Animal Hop!':food?'Food | Animal Hop!':'Animals | Animal Hop!';
+$('#lessons').children[vehicles?5:city?4:bela?3:zoo?2:food?1:0].className='active';
+const names=vehicles?vehicleNames:Object.keys(city?places:bela?actions:zoo?zooColors:food?foods:colors);
 function serve(a){
  const item='<g transform="scale(1.47)">'+foods[a]+'</g>';
  $('#kitchen').classList.remove('eat');
@@ -466,8 +491,8 @@ function burst(){
  }
 }
 function round(){
- busy=false;score();answers.innerHTML='';title.textContent=city?'What can you see?':bela?'What is Beła doing?':food?'What food is it?':'What animal is it?';
- let a=deck[n];if(city)showCity(a);else if(bela)showBela(a);else if(food)serve(a);else if(zoo)zooPet(a);else draw(a);
+ busy=false;score();answers.innerHTML='';title.textContent=vehicles?'What vehicle is it?':city?'What can you see?':bela?'What is Beła doing?':food?'What food is it?':'What animal is it?';
+ let a=deck[n];if(vehicles)showVehicle(a);else if(city)showCity(a);else if(bela)showBela(a);else if(food)serve(a);else if(zoo)zooPet(a);else draw(a);
  const distractors=names.filter(w=>w!==a&&!(city&&a==='stairs'&&w==='park'));
  shuffle([a,...shuffle(distractors).slice(0,2)]).forEach(w=>{
  let btn=document.createElement('button');btn.textContent=w;answers.appendChild(btn);
@@ -477,8 +502,8 @@ function round(){
  title.textContent='Try again!';btn.className='no';play('');
  setTimeout(()=>btn.className='',500);return;
  }
- busy=true;btn.className='yes';title.textContent=city?places[a]:bela?'Beła is '+actions[a]+'!':food?"Yum! "+a[0].toUpperCase()+a.slice(1)+"!":"Great! It’s "+(a==="elephant"?"an ":"a ")+a+"!";
- n++;score();play(a);burst();if(food){$('#kitchen').classList.add('eat');}else if(city)runner.className='won';else if(!bela)runner.className='go';$('#shadow').style.opacity=0;
+ busy=true;btn.className='yes';title.textContent=city?places[a]:bela?'Beła is '+actions[a]+'!':food?"Yum! "+a[0].toUpperCase()+a.slice(1)+"!":"Great! It’s "+(/^[aeiou]/i.test(a)?"an ":"a ")+a+"!";
+ n++;score();play(a);burst();if(food){$('#kitchen').classList.add('eat');}else if(city)runner.className='won';else if(vehicles)runner.className='vehicle-win';else if(!bela)runner.className='go';$('#shadow').style.opacity=0;
  setTimeout(()=>{
  runner.className='';$('#shadow').style.opacity=1;
  if(n<8)return round();
