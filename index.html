@@ -273,9 +273,28 @@ h1{margin-top:1vh}
 @media(min-aspect-ratio:1/1){#lessons a{font-size:1.98vmin;padding:0 .72vmin}#lessons{max-width:74%}}
 @media(max-aspect-ratio:1/1){.pokemon #runner{width:96vw;height:44%;bottom:29%}.pokemon footer button{font-size:4.15vw}}
 @media(max-width:520px) and (orientation:portrait){.pokemon footer button{font-size:4.2vw}}
+
+.fruit{background:linear-gradient(#bfe9eb,#fff6d8 64%,#e0cba3 64%,#d1ba8c)}
+.fruit #land{display:none}
+.fruit #runner{width:min(96vw,93vh);height:49%;bottom:24%;margin:0;transform:translateX(-50%)}
+.fruit #pet{overflow:visible}
+.fruit-art,.fruit-leaf,.fruit-grape,.fruit-drupe{transform-box:fill-box;transform-origin:center}
+.fruit-win .fruit-art{animation:fruitBounce 2.45s ease-in-out both}
+.fruit-win .fruit-grapes,.fruit-win .fruit-raspberry{animation:fruitWiggle 2.45s ease-in-out both}
+.fruit-win .fruit-leaf{animation:fruitLeaf .32s ease-in-out infinite alternate}
+.fruit-win .fruit-grape,.fruit-win .fruit-drupe{animation:fruitJiggle .36s ease-in-out infinite alternate}
+.fruit-win .fruit-grape:nth-child(even),.fruit-win .fruit-drupe:nth-child(even){animation-direction:alternate-reverse}
+@keyframes fruitBounce{0%,30%,60%,100%{transform:translateY(0)}15%{transform:translateY(-21px) rotate(6deg)}45%{transform:translateY(-17px) rotate(-5deg)}80%{transform:translateY(-15px)}}
+@keyframes fruitWiggle{0%,100%{transform:translateX(0)}25%{transform:translate(-12px,-12px) rotate(-7deg)}50%{transform:translate(12px,-10px) rotate(7deg)}75%{transform:translate(-8px,-5px) rotate(-4deg)}}
+@keyframes fruitLeaf{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes fruitJiggle{from{transform:scale(1)}to{transform:scale(1.05,.94)}}
+.fruit footer button{font-size:min(6vh,4.2vw)}
+@media(min-aspect-ratio:1/1){#lessons a{font-size:1.9vmin;padding:0 .65vmin}#lessons{max-width:75%}}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:8/5){#lessons a{font-size:1.78vmin;height:6.2vmin;padding:0 .64vmin}}
+@media(max-aspect-ratio:1/1){.fruit #runner{width:96vw;height:44%;bottom:29%}.fruit footer button{font-size:4.7vw}}
 </style>
 <main>
-<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a><a href="?zoo">Zoo</a><a href="?bela">Beła</a><a href="?gorzow">Gorzów</a><a href="?vehicles">Vehicles</a><a href="?colors">Colors</a><a href="?farm">Farm</a><a href="?bugs">Bugs</a><a href="?birds">Birds</a><a href="?numbers">Numbers</a><a href="?pokemon">Pokémon</a></nav><div id="score"></div><nav>
+<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a><a href="?zoo">Zoo</a><a href="?bela">Beła</a><a href="?gorzow">Gorzów</a><a href="?vehicles">Vehicles</a><a href="?colors">Colors</a><a href="?farm">Farm</a><a href="?bugs">Bugs</a><a href="?birds">Birds</a><a href="?numbers">Numbers</a><a href="?pokemon">Pokémon</a><a href="?fruit">Fruit</a></nav><div id="score"></div><nav>
 <button id="motion">Ⅱ</button><button id="test">Test ♪</button><button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M3 10H8L15 4V24L8 18H3Z" fill="currentColor"/><path id="waves" d="M19 10Q23 14 19 18M22 6Q30 14 22 22"/></svg></button>
 <button id="full" aria-label="Full screen"><svg viewBox="0 0 28 28"><path d="M4 10V4H10M18 4H24V10M24 18V24H18M10 24H4V18"/></svg></button>
 </nav></header>
@@ -311,7 +330,7 @@ h1{margin-top:1vh}
 <g id="dish"></g></svg>
 <footer></footer>
 </main>
-<script src="voice.js?us1"></script><script src="farm-voice.js"></script><script src="zoo-voice.js?us1"></script><script src="bela-voice.js?us1"></script><script src="vehicles-voice.js?v1"></script><script src="vehicles.js?v1"></script><script src="color-voice.js?v1"></script><script src="color-lesson.js?v1"></script><script src="bugs-voice.js?v1"></script><script src="bugs.js?v1"></script><script src="birds-voice.js?v1"></script><script src="birds.js?v1"></script><script src="numbers-voice.js?v1"></script><script src="numbers.js?v1"></script><script src="pokemon-voice.js?v1"></script><script src="pokemon.js?v1"></script><script>
+<script src="voice.js?us1"></script><script src="farm-voice.js"></script><script src="zoo-voice.js?us1"></script><script src="bela-voice.js?us1"></script><script src="vehicles-voice.js?v1"></script><script src="vehicles.js?v1"></script><script src="color-voice.js?v1"></script><script src="color-lesson.js?v1"></script><script src="bugs-voice.js?v1"></script><script src="bugs.js?v1"></script><script src="birds-voice.js?v1"></script><script src="birds.js?v1"></script><script src="numbers-voice.js?v1"></script><script src="numbers.js?v1"></script><script src="pokemon-voice.js?v1"></script><script src="pokemon.js?v1"></script><script src="fruit-voice.js?v1"></script><script src="fruit.js?v1"></script><script>
 const $=s=>document.querySelector(s),pet=$('#pet'),runner=$('#runner'),title=$('h1'),answers=$('footer');
 let garden='';
 for(let j=0;j<68;j++){
@@ -539,6 +558,8 @@ document.body.classList.toggle('food',food);
 const city=location.search==='?gorzow';
 const vehicles=location.search==='?vehicles';
 if(vehicles)document.body.classList.add('vehicles');
+const fruit=location.search==='?fruit';
+if(fruit)document.body.classList.add('fruit');
 const pokemon=location.search==='?pokemon';
 if(pokemon)document.body.classList.add('pokemon');
 const numbers=location.search==='?numbers';
@@ -571,9 +592,9 @@ function showCity(word){
  card.style.backgroundImage='url("'+(i<4?window.cityb1:window.city66)+'")';
  card.style.backgroundPosition=(i%2?'99.5%':'0.5%')+' '+(i%4>=2?'99.5%':'0.5%');
 }
-document.title=pokemon?"Pokémon | Animal Hop!":numbers?"Numbers | Animal Hop!":birds?"Birds | Animal Hop!":bugs?"Bugs | Animal Hop!":farm?"Farm | Animal Hop!":colorLesson?'Colors | Animal Hop!':vehicles?'Vehicles | Animal Hop!':city?'Gorzów | Animal Hop!':bela?'Beła | Animal Hop!':zoo?'Zoo | Animal Hop!':food?'Food | Animal Hop!':'Animals | Animal Hop!';
-$('#lessons').children[pokemon?11:numbers?10:birds?9:bugs?8:farm?7:colorLesson?6:vehicles?5:city?4:bela?3:zoo?2:food?1:0].className='active';
-const names=pokemon?pokemonNames:numbers?numberNames:birds?birdNames:bugs?bugNames:farm?Object.keys(farmColors):colorLesson?colorNames:vehicles?vehicleNames:Object.keys(city?places:bela?actions:zoo?zooColors:food?foods:colors);
+document.title=fruit?"Fruit | Animal Hop!":pokemon?"Pokémon | Animal Hop!":numbers?"Numbers | Animal Hop!":birds?"Birds | Animal Hop!":bugs?"Bugs | Animal Hop!":farm?"Farm | Animal Hop!":colorLesson?'Colors | Animal Hop!':vehicles?'Vehicles | Animal Hop!':city?'Gorzów | Animal Hop!':bela?'Beła | Animal Hop!':zoo?'Zoo | Animal Hop!':food?'Food | Animal Hop!':'Animals | Animal Hop!';
+$('#lessons').children[fruit?12:pokemon?11:numbers?10:birds?9:bugs?8:farm?7:colorLesson?6:vehicles?5:city?4:bela?3:zoo?2:food?1:0].className='active';
+const names=fruit?fruitNames:pokemon?pokemonNames:numbers?numberNames:birds?birdNames:bugs?bugNames:farm?Object.keys(farmColors):colorLesson?colorNames:vehicles?vehicleNames:Object.keys(city?places:bela?actions:zoo?zooColors:food?foods:colors);
 function serve(a){
  const item='<g transform="scale(1.47)">'+foods[a]+'</g>';
  $('#kitchen').classList.remove('eat');
@@ -649,8 +670,8 @@ function burst(){
  }
 }
 function round(){
- busy=false;score();answers.innerHTML='';title.textContent=pokemon?'Who is it?':numbers?'What number is it?':birds?'What bird is it?':bugs?'What bug is it?':colorLesson?'What color is it?':vehicles?'What vehicle is it?':city?'What can you see?':bela?'What is Beła doing?':food?'What food is it?':'What animal is it?';
- let a=deck[n];if(pokemon)showPokemon(a);else if(numbers)showNumber(a);else if(birds)showBird(a);else if(bugs)showBug(a);else if(colorLesson)showColor(a);else if(vehicles)showVehicle(a);else if(city)showCity(a);else if(bela)showBela(a);else if(food)serve(a);else if(zoo)zooPet(a);else if(farm)farmPet(a);else draw(a);
+ busy=false;score();answers.innerHTML='';title.textContent=fruit?'What fruit is it?':pokemon?'Who is it?':numbers?'What number is it?':birds?'What bird is it?':bugs?'What bug is it?':colorLesson?'What color is it?':vehicles?'What vehicle is it?':city?'What can you see?':bela?'What is Beła doing?':food?'What food is it?':'What animal is it?';
+ let a=deck[n];if(fruit)showFruit(a);else if(pokemon)showPokemon(a);else if(numbers)showNumber(a);else if(birds)showBird(a);else if(bugs)showBug(a);else if(colorLesson)showColor(a);else if(vehicles)showVehicle(a);else if(city)showCity(a);else if(bela)showBela(a);else if(food)serve(a);else if(zoo)zooPet(a);else if(farm)farmPet(a);else draw(a);
  const distractors=names.filter(w=>w!==a&&!(city&&a==='stairs'&&w==='park'));
  shuffle([a,...shuffle(distractors).slice(0,2)]).forEach(w=>{
  let btn=document.createElement('button');btn.textContent=w;answers.appendChild(btn);
@@ -660,8 +681,8 @@ function round(){
  title.textContent='Try again!';btn.className='no';play('');
  setTimeout(()=>btn.className='',500);return;
  }
- busy=true;btn.className='yes';title.textContent=pokemon?'Great! '+a+'!':numbers?'Great! '+a[0].toUpperCase()+a.slice(1)+' '+numberAnimals[numberNames.indexOf(a)]+'!':colorLesson?'Great! It’s '+a+'!':city?places[a]:bela?'Beła is '+actions[a]+'!':food?"Yum! "+a[0].toUpperCase()+a.slice(1)+"!":"Great! It’s "+(/^[aeiou]/i.test(a)?"an ":"a ")+a+"!";
- n++;score();play(a);burst();if(food){$('#kitchen').classList.add('eat');}else if(city)runner.className='won';else if(vehicles)runner.className='vehicle-win';else if(colorLesson)runner.className='color-win';else if(bugs)runner.className='bug-win';else if(birds)runner.className='bird-win';else if(numbers)runner.className='number-win';else if(pokemon)runner.className='poke-win';else if(!bela)runner.className='go';$('#shadow').style.opacity=0;
+ busy=true;btn.className='yes';title.textContent=fruit?'Great! '+a[0].toUpperCase()+a.slice(1)+'!':pokemon?'Great! '+a+'!':numbers?'Great! '+a[0].toUpperCase()+a.slice(1)+' '+numberAnimals[numberNames.indexOf(a)]+'!':colorLesson?'Great! It’s '+a+'!':city?places[a]:bela?'Beła is '+actions[a]+'!':food?"Yum! "+a[0].toUpperCase()+a.slice(1)+"!":"Great! It’s "+(/^[aeiou]/i.test(a)?"an ":"a ")+a+"!";
+ n++;score();play(a);burst();if(food){$('#kitchen').classList.add('eat');}else if(city)runner.className='won';else if(vehicles)runner.className='vehicle-win';else if(colorLesson)runner.className='color-win';else if(bugs)runner.className='bug-win';else if(birds)runner.className='bird-win';else if(numbers)runner.className='number-win';else if(pokemon)runner.className='poke-win';else if(fruit)runner.className='fruit-win';else if(!bela)runner.className='go';$('#shadow').style.opacity=0;
  setTimeout(()=>{
  runner.className='';$('#shadow').style.opacity=1;
  if(n<names.length)return round();
