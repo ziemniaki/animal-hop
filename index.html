@@ -165,9 +165,43 @@ h1{margin-top:1vh}
 @media(min-aspect-ratio:1/1) and (max-aspect-ratio:24/10){#score{top:11.5vh;padding:.45vmin 1.5vmin}h1{margin-top:5.5vh;font-size:min(5vh,6vw)}#lessons a{font-size:2.3vmin;padding:0 1vmin}}
 @media(max-aspect-ratio:1/1){.color-lesson #runner{width:96vw;height:42%;bottom:30%}.color-lesson #score svg{width:3.4vmin;height:3.4vmin}}
 @media(max-width:520px) and (orientation:portrait){#lessons a{font-size:3.15vw;padding:0 1.35vw}.color-lesson #runner{bottom:30%}.color-lesson #score svg{width:12px;height:12px}}
+
+/* A garden of bugs. Shape, not animation, is the identification cue. */
+.bugs{background:linear-gradient(#a0dcef,#e8f7cf 64%,#a7d96c 64%,#87c959)}
+.bugs #land{display:none}
+.bugs #runner{width:min(96vw,94vh);height:54%;bottom:24%;margin:0;transform:translateX(-50%)}
+.bugs #pet{overflow:visible}
+.bug-art,.bug-wing,.bug-leg,.bug-segment,.bug-shell-left,.bug-shell-right{transform-box:fill-box;transform-origin:center}
+.bug-win .bug-ladybug,.bug-win .bug-ant,.bug-win .bug-spider{animation:bugCrawl 2.45s ease-in-out both}
+.bug-win .bug-leg{animation:bugLegs .18s ease-in-out infinite alternate}
+.bug-win .bug-butterfly,.bug-win .bug-bee,.bug-win .bug-dragonfly{animation:bugFlight 2.45s ease-in-out both}
+.bug-win .bug-wing{animation:bugFlap .23s ease-in-out infinite alternate}
+.bug-win .bug-bee .bug-wing,.bug-win .bug-dragonfly .bug-wing{animation-duration:.10s}
+.bug-win .bug-caterpillar{animation:bugInch 2.45s ease-in-out both}
+.bug-win .bug-segment{animation:bugWiggle .6s ease-in-out 4}
+.bug-win .bug-segment-1{animation-delay:.08s}.bug-win .bug-segment-2{animation-delay:.16s}.bug-win .bug-segment-3{animation-delay:.24s}.bug-win .bug-segment-4{animation-delay:.32s}
+.bug-win .bug-grasshopper{animation:bugJump 2.45s ease-out both}
+.bug-win .bug-shell-left{animation:bugShellLeft .5s ease-in-out 3 alternate}
+.bug-win .bug-shell-right{animation:bugShellRight .5s ease-in-out 3 alternate}
+@keyframes bugCrawl{0%,100%{transform:translateX(0)}30%{transform:translateX(35px) rotate(8deg)}67%{transform:translateX(-35px) rotate(-8deg)}}
+@keyframes bugLegs{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes bugFlight{0%,100%{transform:translate(0,0)}30%{transform:translate(36px,-45px) rotate(10deg)}64%{transform:translate(-36px,-29px) rotate(-10deg)}}
+@keyframes bugFlap{from{transform:scaleX(1)}to{transform:scaleX(.40)}}
+@keyframes bugInch{0%,100%{transform:translateX(0)}45%{transform:translateX(32px)}75%{transform:translateX(-20px)}}
+@keyframes bugWiggle{40%{transform:translateY(-13px) scale(.93,1.10)}}
+@keyframes bugJump{0%,27%,54%,100%{transform:translate(0,0)}13%{transform:translate(22px,-67px) rotate(-9deg)}40%{transform:translate(-23px,-55px) rotate(8deg)}}
+@keyframes bugShellLeft{to{transform:rotate(10deg) translateX(-6px)}}
+@keyframes bugShellRight{to{transform:rotate(-10deg) translateX(6px)}}
+.bugs footer button{font-size:min(6vh,3.95vw)}
+/* Nine lessons remain comfortably reachable on phone and board. */
+#lessons{gap:.4vmin;flex-wrap:wrap;max-width:70%;justify-content:flex-start}
+#lessons a{margin:0;padding:0 1.05vmin;font-size:2.28vmin}
+@media(min-aspect-ratio:1/1){#score{top:11.5vh;padding:.45vmin 1.5vmin}h1{margin-top:5.5vh;font-size:min(5vh,6vw)}}
+@media(max-aspect-ratio:1/1){#lessons{max-width:67%}#lessons a{font-size:2.65vw;padding:0 1.05vw}.bugs #runner{width:96vw;height:44%;bottom:29%}.bugs footer button{font-size:4.15vw}}
+@media(max-width:520px) and (orientation:portrait){#lessons{max-width:100%;justify-content:center;gap:3px}#lessons a{font-size:3.15vw;padding:0 1.35vw;height:34px;min-height:34px}header{height:20%;justify-content:space-evenly}.bugs #runner{bottom:29%}.bugs footer button{font-size:4.4vw}}
 </style>
 <main>
-<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a><a href="?zoo">Zoo</a><a href="?bela">Beła</a><a href="?gorzow">Gorzów</a><a href="?vehicles">Vehicles</a><a href="?colors">Colors</a><a href="?farm">Farm</a></nav><div id="score"></div><nav>
+<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a><a href="?zoo">Zoo</a><a href="?bela">Beła</a><a href="?gorzow">Gorzów</a><a href="?vehicles">Vehicles</a><a href="?colors">Colors</a><a href="?farm">Farm</a><a href="?bugs">Bugs</a></nav><div id="score"></div><nav>
 <button id="motion">Ⅱ</button><button id="test">Test ♪</button><button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M3 10H8L15 4V24L8 18H3Z" fill="currentColor"/><path id="waves" d="M19 10Q23 14 19 18M22 6Q30 14 22 22"/></svg></button>
 <button id="full" aria-label="Full screen"><svg viewBox="0 0 28 28"><path d="M4 10V4H10M18 4H24V10M24 18V24H18M10 24H4V18"/></svg></button>
 </nav></header>
@@ -203,7 +237,7 @@ h1{margin-top:1vh}
 <g id="dish"></g></svg>
 <footer></footer>
 </main>
-<script src="voice.js?us1"></script><script src="farm-voice.js"></script><script src="zoo-voice.js?us1"></script><script src="bela-voice.js?us1"></script><script src="vehicles-voice.js?v1"></script><script src="vehicles.js?v1"></script><script src="color-voice.js?v1"></script><script src="color-lesson.js?v1"></script><script>
+<script src="voice.js?us1"></script><script src="farm-voice.js"></script><script src="zoo-voice.js?us1"></script><script src="bela-voice.js?us1"></script><script src="vehicles-voice.js?v1"></script><script src="vehicles.js?v1"></script><script src="color-voice.js?v1"></script><script src="color-lesson.js?v1"></script><script src="bugs-voice.js?v1"></script><script src="bugs.js?v1"></script><script>
 const $=s=>document.querySelector(s),pet=$('#pet'),runner=$('#runner'),title=$('h1'),answers=$('footer');
 let garden='';
 for(let j=0;j<68;j++){
@@ -431,6 +465,8 @@ document.body.classList.toggle('food',food);
 const city=location.search==='?gorzow';
 const vehicles=location.search==='?vehicles';
 if(vehicles)document.body.classList.add('vehicles');
+const bugs=location.search==='?bugs';
+if(bugs)document.body.classList.add('bugs');
 const colorLesson=location.search==='?colors';
 if(colorLesson)document.body.classList.add('color-lesson');
 const places={
@@ -455,9 +491,9 @@ function showCity(word){
  card.style.backgroundImage='url("'+(i<4?window.cityb1:window.city66)+'")';
  card.style.backgroundPosition=(i%2?'99.5%':'0.5%')+' '+(i%4>=2?'99.5%':'0.5%');
 }
-document.title=farm?"Farm | Animal Hop!":colorLesson?'Colors | Animal Hop!':vehicles?'Vehicles | Animal Hop!':city?'Gorzów | Animal Hop!':bela?'Beła | Animal Hop!':zoo?'Zoo | Animal Hop!':food?'Food | Animal Hop!':'Animals | Animal Hop!';
-$('#lessons').children[farm?7:colorLesson?6:vehicles?5:city?4:bela?3:zoo?2:food?1:0].className='active';
-const names=farm?Object.keys(farmColors):colorLesson?colorNames:vehicles?vehicleNames:Object.keys(city?places:bela?actions:zoo?zooColors:food?foods:colors);
+document.title=bugs?"Bugs | Animal Hop!":farm?"Farm | Animal Hop!":colorLesson?'Colors | Animal Hop!':vehicles?'Vehicles | Animal Hop!':city?'Gorzów | Animal Hop!':bela?'Beła | Animal Hop!':zoo?'Zoo | Animal Hop!':food?'Food | Animal Hop!':'Animals | Animal Hop!';
+$('#lessons').children[bugs?8:farm?7:colorLesson?6:vehicles?5:city?4:bela?3:zoo?2:food?1:0].className='active';
+const names=bugs?bugNames:farm?Object.keys(farmColors):colorLesson?colorNames:vehicles?vehicleNames:Object.keys(city?places:bela?actions:zoo?zooColors:food?foods:colors);
 function serve(a){
  const item='<g transform="scale(1.47)">'+foods[a]+'</g>';
  $('#kitchen').classList.remove('eat');
@@ -533,8 +569,8 @@ function burst(){
  }
 }
 function round(){
- busy=false;score();answers.innerHTML='';title.textContent=colorLesson?'What color is it?':vehicles?'What vehicle is it?':city?'What can you see?':bela?'What is Beła doing?':food?'What food is it?':'What animal is it?';
- let a=deck[n];if(colorLesson)showColor(a);else if(vehicles)showVehicle(a);else if(city)showCity(a);else if(bela)showBela(a);else if(food)serve(a);else if(zoo)zooPet(a);else if(farm)farmPet(a);else draw(a);
+ busy=false;score();answers.innerHTML='';title.textContent=bugs?'What bug is it?':colorLesson?'What color is it?':vehicles?'What vehicle is it?':city?'What can you see?':bela?'What is Beła doing?':food?'What food is it?':'What animal is it?';
+ let a=deck[n];if(bugs)showBug(a);else if(colorLesson)showColor(a);else if(vehicles)showVehicle(a);else if(city)showCity(a);else if(bela)showBela(a);else if(food)serve(a);else if(zoo)zooPet(a);else if(farm)farmPet(a);else draw(a);
  const distractors=names.filter(w=>w!==a&&!(city&&a==='stairs'&&w==='park'));
  shuffle([a,...shuffle(distractors).slice(0,2)]).forEach(w=>{
  let btn=document.createElement('button');btn.textContent=w;answers.appendChild(btn);
@@ -545,7 +581,7 @@ function round(){
  setTimeout(()=>btn.className='',500);return;
  }
  busy=true;btn.className='yes';title.textContent=colorLesson?'Great! It’s '+a+'!':city?places[a]:bela?'Beła is '+actions[a]+'!':food?"Yum! "+a[0].toUpperCase()+a.slice(1)+"!":"Great! It’s "+(/^[aeiou]/i.test(a)?"an ":"a ")+a+"!";
- n++;score();play(a);burst();if(food){$('#kitchen').classList.add('eat');}else if(city)runner.className='won';else if(vehicles)runner.className='vehicle-win';else if(colorLesson)runner.className='color-win';else if(!bela)runner.className='go';$('#shadow').style.opacity=0;
+ n++;score();play(a);burst();if(food){$('#kitchen').classList.add('eat');}else if(city)runner.className='won';else if(vehicles)runner.className='vehicle-win';else if(colorLesson)runner.className='color-win';else if(bugs)runner.className='bug-win';else if(!bela)runner.className='go';$('#shadow').style.opacity=0;
  setTimeout(()=>{
  runner.className='';$('#shadow').style.opacity=1;
  if(n<names.length)return round();
