@@ -167,7 +167,7 @@ h1{margin-top:1vh}
 @media(max-width:520px) and (orientation:portrait){#lessons a{font-size:3.15vw;padding:0 1.35vw}.color-lesson #runner{bottom:30%}.color-lesson #score svg{width:12px;height:12px}}
 </style>
 <main>
-<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a><a href="?zoo">Zoo</a><a href="?bela">Beła</a><a href="?gorzow">Gorzów</a><a href="?vehicles">Vehicles</a><a href="?colors">Colors</a></nav><div id="score"></div><nav>
+<header><nav id="lessons"><a href="?animals">Animals</a> <a href="?food">Food</a><a href="?zoo">Zoo</a><a href="?bela">Beła</a><a href="?gorzow">Gorzów</a><a href="?vehicles">Vehicles</a><a href="?colors">Colors</a><a href="?farm">Farm</a></nav><div id="score"></div><nav>
 <button id="motion">Ⅱ</button><button id="test">Test ♪</button><button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M3 10H8L15 4V24L8 18H3Z" fill="currentColor"/><path id="waves" d="M19 10Q23 14 19 18M22 6Q30 14 22 22"/></svg></button>
 <button id="full" aria-label="Full screen"><svg viewBox="0 0 28 28"><path d="M4 10V4H10M18 4H24V10M24 18V24H18M10 24H4V18"/></svg></button>
 </nav></header>
@@ -203,7 +203,7 @@ h1{margin-top:1vh}
 <g id="dish"></g></svg>
 <footer></footer>
 </main>
-<script src="voice.js?us1"></script><script src="zoo-voice.js?us1"></script><script src="bela-voice.js?us1"></script><script src="vehicles-voice.js?v1"></script><script src="vehicles.js?v1"></script><script src="color-voice.js?v1"></script><script src="color-lesson.js?v1"></script><script>
+<script src="voice.js?us1"></script><script src="farm-voice.js"></script><script src="zoo-voice.js?us1"></script><script src="bela-voice.js?us1"></script><script src="vehicles-voice.js?v1"></script><script src="vehicles.js?v1"></script><script src="color-voice.js?v1"></script><script src="color-lesson.js?v1"></script><script>
 const $=s=>document.querySelector(s),pet=$('#pet'),runner=$('#runner'),title=$('h1'),answers=$('footer');
 let garden='';
 for(let j=0;j<68;j++){
@@ -265,6 +265,34 @@ function child(girl){
 $('#kids').innerHTML='<g transform="translate(199 157)">'+child(true)+'</g><g transform="translate(801 157)">'+child(false)+'</g>';
 
 const zooColors={lion:'#ffb634',elephant:'#849fce',tiger:'#ff9228',zebra:'#fffdf3',giraffe:'#ffc348',monkey:'#995136',penguin:'#24344c',hippo:'#a68cc5'};
+const farm=location.search==='?farm';
+const farmColors={cow:'#fffdf8',horse:'#b76535',sheep:'#fffdf4',goat:'#edbd84',duck:'#ffda45',chicken:'#fff9e9',donkey:'#949aaa',pig:colors.pig};
+function farmPet(a){
+ if(a==='pig')return draw(a);
+ const cow=a==='cow',horse=a==='horse',donkey=a==='donkey',goat=a==='goat',sheep=a==='sheep',duck=a==='duck',bird=duck||a==='chicken';
+ const coat=farmColors[a],dark=horse?'#582e24':donkey?'#434354':sheep?'#785445':ink,orange='#ff8927';
+ const fluff=(x,y,w,h,r)=>Array.from({length:14},(_,i)=>oval(x+w*Math.cos(i*Math.PI/7),y+h*Math.sin(i*Math.PI/7),r,r,coat)).join('');
+ const leg=(x,k)=>'<g class="leg '+k+'">'+oval(x,280,bird?7:16,31,bird?orange:sheep?dark:coat)+oval(x+4,305,19,10,bird?orange:dark)+'</g>';
+ let body=oval(165,239,91,57,coat);
+ if(cow)body+=oval(117,239,31,34,ink)+oval(194,272,24,17,ink);
+ if(sheep)body+=fluff(165,238,78,40,22);
+ if(bird)body+=oval(127,239,46,29,duck?'#ffb928':'#f2dfbe',-19);
+ let tail=bird?oval(83,222,21,49,coat,-44):horse||donkey?path('M121 197Q43 171 38 269Q77 272 90 227L123 221Z',dark):cow?line('M115 205Q65 193 58 253',8,coat)+oval(58,260,11,18,ink):oval(85,207,14,30,coat,-42);
+ let ears=pair(()=>oval(111,113,46,23,sheep?dark:coat,goat?-22:22)+oval(105,115,26,10,pink,goat?-22:22));
+ if(cow||goat)ears+=pair(()=>path(goat?'M131 107Q119 42 160 6Q148 56 179 93Z':'M157 111Q91 94 102 37Q120 70 166 75Z','#b88546'));
+ if(horse||donkey)ears=pair(()=>oval(142,donkey?66:80,23,donkey?64:40,coat,-18)+oval(141,donkey?63:78,11,donkey?46:23,pink,-18));
+ if(bird)ears=duck?'':oval(175,76,19,32,'#ef4235',-30)+oval(202,60,21,37,'#ef4235')+oval(228,74,18,31,'#ef4235',30);
+ let face=oval(200,153,horse||donkey?81:98,86,sheep?dark:coat);
+ if(sheep)face=fluff(200,145,86,72,26)+oval(200,165,76,73,dark)+fluff(200,94,47,10,19);
+ if(cow)face+=oval(151,139,44,55,'#484049',25)+oval(248,100,26,19,ink,23);
+ if(horse||donkey)face+=path('M135 107Q150 40 242 64L277 104L229 88L237 110L184 85Z',dark);
+ if(goat)face+=path('M174 223L194 272L200 256L213 267L226 223Z','#945e39');
+ const eyes='<g class="eyes">'+pair(()=>oval(159,151,16,20,cream)+oval(160,152,13,18,ink)+oval(156,145,5,6,'white'))+'</g>';
+ const nose=bird?(duck?oval(200,195,55,22,orange)+line('M160 194Q200 207 240 194',4,'#c45b1a'):oval(200,211,15,22,'#ee4435')+path('M166 182Q200 159 234 182L200 213Z',orange)):
+ oval(200,207,cow?76:57,37,cow?'#ffb0ac':cream)+
+ (sheep||goat?oval(200,197,15,9,dark):pair(()=>oval(176,201,7,10,dark,-18)))+line('M184 220Q200 232 216 220',4,ink);
+ pet.innerHTML='<g class="tail">'+tail+'</g>'+(bird?'':leg(127,'back')+leg(221,''))+leg(105,'')+leg(189,'back')+body+'<g id="head">'+ears+face+eyes+nose+'</g>';
+}
 const zoo=location.search==='?zoo';
 if(zoo){
  document.body.classList.add('zoo');
@@ -427,9 +455,9 @@ function showCity(word){
  card.style.backgroundImage='url("'+(i<4?window.cityb1:window.city66)+'")';
  card.style.backgroundPosition=(i%2?'99.5%':'0.5%')+' '+(i%4>=2?'99.5%':'0.5%');
 }
-document.title=colorLesson?'Colors | Animal Hop!':vehicles?'Vehicles | Animal Hop!':city?'Gorzów | Animal Hop!':bela?'Beła | Animal Hop!':zoo?'Zoo | Animal Hop!':food?'Food | Animal Hop!':'Animals | Animal Hop!';
-$('#lessons').children[colorLesson?6:vehicles?5:city?4:bela?3:zoo?2:food?1:0].className='active';
-const names=colorLesson?colorNames:vehicles?vehicleNames:Object.keys(city?places:bela?actions:zoo?zooColors:food?foods:colors);
+document.title=farm?"Farm | Animal Hop!":colorLesson?'Colors | Animal Hop!':vehicles?'Vehicles | Animal Hop!':city?'Gorzów | Animal Hop!':bela?'Beła | Animal Hop!':zoo?'Zoo | Animal Hop!':food?'Food | Animal Hop!':'Animals | Animal Hop!';
+$('#lessons').children[farm?7:colorLesson?6:vehicles?5:city?4:bela?3:zoo?2:food?1:0].className='active';
+const names=farm?Object.keys(farmColors):colorLesson?colorNames:vehicles?vehicleNames:Object.keys(city?places:bela?actions:zoo?zooColors:food?foods:colors);
 function serve(a){
  const item='<g transform="scale(1.47)">'+foods[a]+'</g>';
  $('#kitchen').classList.remove('eat');
@@ -506,7 +534,7 @@ function burst(){
 }
 function round(){
  busy=false;score();answers.innerHTML='';title.textContent=colorLesson?'What color is it?':vehicles?'What vehicle is it?':city?'What can you see?':bela?'What is Beła doing?':food?'What food is it?':'What animal is it?';
- let a=deck[n];if(colorLesson)showColor(a);else if(vehicles)showVehicle(a);else if(city)showCity(a);else if(bela)showBela(a);else if(food)serve(a);else if(zoo)zooPet(a);else draw(a);
+ let a=deck[n];if(colorLesson)showColor(a);else if(vehicles)showVehicle(a);else if(city)showCity(a);else if(bela)showBela(a);else if(food)serve(a);else if(zoo)zooPet(a);else if(farm)farmPet(a);else draw(a);
  const distractors=names.filter(w=>w!==a&&!(city&&a==='stairs'&&w==='park'));
  shuffle([a,...shuffle(distractors).slice(0,2)]).forEach(w=>{
  let btn=document.createElement('button');btn.textContent=w;answers.appendChild(btn);
@@ -558,3 +586,4 @@ async function startCity(){
 if(city)startCity();else round();
 </script>
 </main></html>
+
