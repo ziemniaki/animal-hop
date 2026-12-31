@@ -1,5 +1,5 @@
 // Christmas vocabulary: original vector illustrations, one clear subject per round.
-const christmasNames=['Santa Claus','Christmas tree','angel','sleigh','reindeer','snowman','gift','stocking','candy cane'];
+const christmasNames=['Santa Claus','Christmas tree','angel','sleigh','reindeer','snowman','present','stocking','candy cane'];
 function showChristmas(a){
  const ink='#5d4947',red='#cb414b',darkRed='#a73843',cream='#fff9ee',gold='#efbc49',green='#327d58';
  const E=(x,y,rx,ry,c,stroke='none',w=3)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" stroke="${stroke}" stroke-width="${w}"/>`;
@@ -60,7 +60,7 @@ function showChristmas(a){
  C(166,97,4,ink)+C(194,97,4,ink)+P('M180 105L222 114L180 117Z','#ed9443','#d17b36',2)+L('M165 126Q180 136 195 126',ink,3)+R(129,137,102,20,9,red)+G('xmas-wave',R(207,144,20,45,6,red)+L('M212 181V188M220 181V188','#f2a0a0',3))+
  [172,214,239].map(y=>C(180,y,6,'#596a75')).join('');
  break;
- case 'gift':
+ case 'present':
  s=R(89,136,182,132,9,'#c74654',darkRed,3)+R(79,106,202,39,7,'#e35e68',darkRed,3)+R(161,106,38,162,2,gold)+R(89,189,182,20,2,gold)+
  G('xmas-bow',P('M179 106Q117 91 110 64Q112 39 144 49Q163 53 180 95Q197 53 216 49Q248 39 250 64Q243 91 181 106Z',gold,'#c78d33',3)+L('M132 64Q163 66 180 96M228 64Q197 66 180 96','#e4a941',4)+C(180,99,15,'#ffd56a','#c78d33',2)+P('M171 104L140 137L157 142L180 118L203 142L220 137L189 104Z','#e7ad42','#c78d33',2));
  break;
